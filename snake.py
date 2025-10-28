@@ -13,15 +13,30 @@ def damier():
         for j in range(H):
             case = pg.Rect(i*pix, j*pix, pix, pix)
             if (j-i)%2 == 0:
-                color = (0,0,0)
+                color = (0,0,0)         # couleur noire
                 pg.draw.rect(screen, color, case)
             else:
-                color = (255,255,255)
+                color = (255,255,255)   # couleur blanche
                 pg.draw.rect(screen, color, case)  
+
+def snake():
+    # les coordonnées du corps du serpent
+    snake = [
+        (10*pix, 2*pix),
+        (11*pix, 2*pix),
+        (12*pix, 2*pix),
+        ]
+    
+    for x,y in snake:
+        rect = pg.Rect(x, y, pix, pix)
+        color = (0, 255, 0)        # couleur verte
+        pg.draw.rect(screen, color, rect)
+
 
 running = True
 while running:
     damier()
+    snake()
 
     for event in pg.event.get():
         if event.type == pg.QUIT:
