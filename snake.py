@@ -1,3 +1,4 @@
+from random import randint
 import pygame as pg
 
 pg.init()
@@ -8,7 +9,7 @@ pix = 20 # taille pixel
 
 snake = [(10, 2),(11, 2),(12, 2)] # snake initiale
 
-direction = (1,0) # déplacement à droite
+direction = (1,0) # déplacement à droite de base
 
 screen = pg.display.set_mode((L*pix, H*pix))
 clock = pg.time.Clock()
@@ -38,11 +39,15 @@ def snake_move(direction):
         rect = pg.Rect(x*pix, y*pix, pix, pix)
         pg.draw.rect(screen, color, rect)
 
-
+def new_fruit():
+    a = randint(L)
+    b = randint(H)
+    return (a,b)
 
 running = True
 while running:
-    clock.tick(1)
+    
+    clock.tick(2)
     damier()
     snake_move(direction) # le serpent se déplace
 
@@ -53,7 +58,14 @@ while running:
         elif event.type == pg.KEYDOWN:
             if event.key == pg.K_q:
                 running = False
-
+            if event.key == pg.K_UP and direction != (0,1):
+                direction = (0,-1)
+            if event.key == pg.K_DOWN and direction != (0,-1):
+                direction = (0,1)
+            if event.key == pg.K_RIGHT and direction != (-1,0):
+                direction = (1,0)
+            if event.key == pg.K_LEFT and direction != (1,0):
+                direction = (-1,0)
     pg.display.update()
 
 
