@@ -40,13 +40,22 @@ def snake_move(direction):
         pg.draw.rect(screen, color, rect)
 
 def new_fruit():
-    a = randint(L)
-    b = randint(H)
+    a = randint(0,L)
+    b = randint(0,H)
     return (a,b)
 
+def afficher_fruit(fruit):
+    fruit_rect = pg.Rect(fruit[0]*pix, fruit[1]*pix, pix, pix)
+    fruit_color = (255,0,0)         # couleur rouge
+    pg.draw.rect(screen, fruit_color, fruit_rect)
+
+def eat(fruit):
+    return snake[-1]==fruit
+
+fruit = new_fruit()   # on initialise le fruit
+afficher_fruit(fruit) # qu'on affiche
 running = True
 while running:
-    
     clock.tick(2)
     damier()
     snake_move(direction) # le serpent se déplace
