@@ -1,37 +1,40 @@
-
-"""
-le snake - v01
-on repeint l'écran à une période de 1 seconde
-et on a du mal à sortir du programme
-"""
-
-# les imports standard en premier
-from random import randint
-
 import pygame as pg
 
-# on initialise pygame et on crée une fenêtre de 400x300 pixels
 pg.init()
-screen = pg.display.set_mode((400, 300))
 
-# on crée aussi un objet "horloge"
-clock = pg.time.Clock()
+L = 30 # nb case largeur
+H = 30 # nb case hauteur
+pix = 20 # taille pixel
 
-# enfin on boucle à l'infini pour faire le rendu de chaque image
-while True:
-    # l'objet "clock" permet de limiter le nombre d'images par secondes
-    # ici pour cette démo on demande 1 image par seconde
-    clock.tick(1)
+screen = pg.display.set_mode((L*pix, H*pix))
 
-    # il faut traiter les événements a minimaP
-    # pour que la fenêtre s'affiche
+def damier():
+    for i in range(L):
+        for j in range(H):
+            case = pg.Rect(i*pix, j*pix, pix, pix)
+            if (j-i)%2 == 0:
+                color = (0,0,0)
+                pg.draw.rect(screen, color, case)
+            else:
+                color = (255,255,255)
+                pg.draw.rect(screen, color, case)  
+
+running = True
+while running:
+    damier()
+
     for event in pg.event.get():
-        pass
+        if event.type == pg.QUIT:
+            running = False
+        elif event.type == pg.KEYDOWN:
+            if event.key == pg.K_q:
+                running = False
 
-    # on génère une couleur (Rouge, Vert, Bleu) au hasard
-    random_color = (randint(0, 255), randint(0, 255), randint(0, 255))
-    # et on colorie l'écran avec cette couleur
-    screen.fill(random_color)
+           
 
-    # enfin on met à jour la fenêtre avec tous les changements
     pg.display.update()
+
+
+# Enfin on rajoute un appel à pg.quit()
+# Cet appel va permettre à Pygame de "bien s'éteindre" et éviter des bugs sous Windows
+pg.quit()
