@@ -14,7 +14,7 @@ direction = (1,0) # déplacement à droite de base
 screen = pg.display.set_mode((L*pix, H*pix))
 clock = pg.time.Clock()
 
-def damier():
+def afficher_damier():
     for i in range(L):
         for j in range(H):
             case = pg.Rect(i*pix, j*pix, pix, pix)
@@ -44,23 +44,34 @@ def new_fruit():
     b = randint(0,H)
     return (a,b)
 
-def afficher_fruit(fruit):
-    fruit_rect = pg.Rect(fruit[0]*pix, fruit[1]*pix, pix, pix)
+def afficher_fruit(f):
+    fruit_rect = pg.Rect(f[0]*pix, f[1]*pix, pix, pix)
     fruit_color = (255,0,0)         # couleur rouge
     pg.draw.rect(screen, fruit_color, fruit_rect)
 
-def eat(fruit):
+def eat():
     return snake[-1]==fruit
 
+def grow():
+    tailx, taily = snake[0]
+    tailx -= direction[0]
+    taily -= direction[1]
+    snake.insert(0, (tailx,taily))
+
+
 fruit = new_fruit()   # on initialise le fruit
-afficher_fruit(fruit) # qu'on affiche
 running = True
 while running:
-    clock.tick(2)
-    damier()
+    clock.tick(3)
+    afficher_damier()
+    afficher_fruit(fruit)
     snake_move(direction) # le serpent se déplace
 
-    # pavé long pour fermer l'onglet
+    if eat():
+        grow()
+        fruit = new_fruit()
+    
+    # pavé long pour fermer l'onglet et avoir direction du snake
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
