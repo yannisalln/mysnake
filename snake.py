@@ -49,7 +49,7 @@ def afficher_fruit(f):
     fruit_color = (255,0,0)         # couleur rouge
     pg.draw.rect(screen, fruit_color, fruit_rect)
 
-def eat():
+def eat_fruit():
     return snake[-1]==fruit
 
 def grow():
@@ -58,18 +58,29 @@ def grow():
     taily -= direction[1]
     snake.insert(0, (tailx,taily))
 
+def eat_itself():
+    tail = snake[:-1]
+    return snake[-1] in tail
 
+score = 0
 fruit = new_fruit()   # on initialise le fruit
 running = True
 while running:
     clock.tick(3)
+    pg.display.set_caption(f"Score: {score}")
     afficher_damier()
     afficher_fruit(fruit)
     snake_move(direction) # le serpent se déplace
 
-    if eat():
+    # serpent mange fruit
+    if eat_fruit():
         grow()
         fruit = new_fruit()
+        score += 1
+    
+    # serpent se mange
+    if eat_itself():
+        running = False
     
     # pavé long pour fermer l'onglet et avoir direction du snake
     for event in pg.event.get():
